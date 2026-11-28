@@ -8,7 +8,7 @@ Dự án xây dựng mô hình học có giám sát (*Supervised Learning*) đ�
 
 Thuật toán chính là **Linear Regression (hồi quy tuyến tính)**, theo lộ trình 5 tuần của giảng viên. Nhóm tập trung vào phân tích dữ liệu, tiền xử lý, huấn luyện, đánh giá và khả năng tái lập thí nghiệm. Không yêu cầu frontend, backend, cơ sở dữ liệu hay triển khai website.
 
-**Ngày 1.** Đã chuẩn bị dữ liệu và chia Train/Test bằng `prepare_day1.py`. Xem [báo cáo Day 1](DAY_1.md). Đề Word ghi “giá thuê nhà”, còn CSV cung cấp đơn giá giao dịch. Nhóm dùng tên và đơn vị theo nhãn CSV và cần xác nhận phạm vi với giảng viên trước khi trình bày sản phẩm dự đoán giá thuê.
+**Tuần 1.** Đã kiểm tra dữ liệu, tạo notebook chuẩn bị dữ liệu và chia Train/Test bằng hàm trong `src/preprocessing.py`. Xem [báo cáo tiến độ tuần 1](WEEK_1.md). Đề Word ghi “giá thuê nhà”, còn CSV cung cấp đơn giá giao dịch. Nhóm dùng tên và đơn vị theo nhãn CSV và cần xác nhận phạm vi với giảng viên trước khi trình bày sản phẩm dự đoán giá thuê.
 
 **Trạng thái kế hoạch:** Đây là README kế hoạch thực hiện. Số liệu phân tích và thí nghiệm sơ bộ được trích từ báo cáo ngày 26/11/2026; kết quả kiểm thử cuối cùng và các file triển khai chưa được xác nhận hoàn thành.
 
@@ -128,7 +128,7 @@ Thay vì chia ngẫu nhiên từng dòng bằng `train_test_split`, phương án
 Train gồm 207 tọa độ, Test gồm 52 tọa độ. `test_size=0.2` áp dụng cho **số nhóm** nên tỷ lệ dòng Test thực tế là 70/414 (16,9%), không phải đúng 20% số dòng. Cách chia chỉ đảm bảo tọa độ không trùng chính xác, không đảm bảo hai vùng địa lý hoàn toàn tách biệt.
 
 ```python
-from prepare_day1 import prepare_splits
+from src.preprocessing import prepare_splits
 
 X_train, y_train, X_test, y_test = prepare_splits()
 groups_train = X_train.groupby(["X5 latitude", "X6 longitude"]).ngroup()
@@ -263,10 +263,8 @@ Báo cáo cuối cần kèm biểu đồ giá thực tế so với dự đoán, 
 house-price-prediction/
 ├── data/
 │   └── real_estate.csv
-├── prepare_day1.py
 ├── notebooks/
-│   ├── 01_environment.ipynb
-│   ├── 02_preprocessing.ipynb
+│   ├── 01_data_preparation.ipynb
 │   ├── 03_linear_regression.ipynb
 │   ├── 04_optimization.ipynb
 │   └── 05_evaluation.ipynb
@@ -298,8 +296,8 @@ house-price-prediction/
 
 | Thành viên | Vai trò | Trách nhiệm | Sản phẩm bàn giao |
 | --- | --- | --- | --- |
-| 1 | Data Engineer | Chuẩn bị môi trường, giữ CSV gốc, kiểm tra schema, giá trị thiếu, trùng lặp, gắn cờ mẫu bất thường | `01_environment.ipynb`, dữ liệu gốc, nhật ký kiểm tra |
-| 2 | Data Analysis & Preprocessing | EDA, phân tích tương quan và độ phủ, thống nhất chia theo tọa độ, xây hàm tiền xử lý và hiển thị 4 tập | `02_preprocessing.ipynb`, `preprocessing.py`, biểu đồ |
+| 1 | Data Engineer | Chuẩn bị môi trường, giữ CSV gốc, kiểm tra schema, giá trị thiếu, trùng lặp, gắn cờ mẫu bất thường | Phần môi trường và dữ liệu gốc trong `01_data_preparation.ipynb`, nhật ký kiểm tra |
+| 2 | Data Analysis & Preprocessing | EDA, phân tích tương quan và độ phủ, thống nhất chia theo tọa độ, xây hàm tiền xử lý và hiển thị 4 tập | Phần tiền xử lý và phân tích Train trong `01_data_preparation.ipynb`, `preprocessing.py` |
 | 3 | Linear Regression | Nghiên cứu công thức, cài đặt thuật toán chính, train baseline và mô hình tuyến tính, lưu model | `03_linear_regression.ipynb`, `train.py`, model |
 | 4 | Model Validation & Optimization | Thiết kế GroupKFold, so sánh biến đổi/đặc trưng, phân tích overfitting, chọn phương án trên Train, hỗ trợ người 3 | `04_optimization.ipynb`, bảng kết quả validation |
 | 5 | Evaluation & Integration | Viết hàm metrics, kiểm thử Test sau khi chốt, vẽ biểu đồ sai số, kiểm tra tái lập, tổng hợp báo cáo | `05_evaluation.ipynb`, `evaluate.py`, `results/`, báo cáo |
@@ -314,21 +312,21 @@ Lộ trình bám các yêu cầu giảng viên đã trao đổi; phần chi ti�
 
 | Tuần | Yêu cầu chính | Phân công | Tiêu chí hoàn thành |
 | --- | --- | --- | --- |
-| 1 | Cài môi trường, thư viện; chuẩn bị, load và show dữ liệu | 1: môi trường và CSV; 2: kiểm tra schema; 3: tìm hiểu hồi quy; 4: nghiên cứu validation; 5: tạo repo/checklist đánh giá | Chạy script trong môi trường Miniconda, ghi phiên bản thư viện, hiển thị CSV và hai cặp X/y |
+| 1 | Cài môi trường, thư viện; chuẩn bị, load và show dữ liệu | 1: môi trường và CSV; 2: kiểm tra schema; 3: tìm hiểu hồi quy; 4: nghiên cứu validation; 5: tạo repo/checklist đánh giá | Chạy notebook chuẩn bị dữ liệu trong môi trường Miniconda, ghi phiên bản thư viện, hiển thị CSV và hai cặp X/y |
 | 2 | Tiền xử lý dữ liệu | 1: kiểm tra chất lượng; 2: EDA và chia X/y; 3: chuẩn bị code baseline; 4: thiết kế CV; 5: viết kiểm tra tính toàn vẹn | 4 biến đúng kích thước, không trùng nhóm tọa độ, ghi lại quy tắc giữ/lọc mẫu |
 | 3 | Cài đặt hồi quy tuyến tính | 3: thuật toán và train; 4: CV; 1–2: xác nhận dữ liệu; 5: kiểm tra hàm metrics | Mô hình Linear Regression đầu tiên, kết quả validation và model có thể lưu/nạp |
 | 4 | Tiếp tục hồi quy tuyến tính | 3–4: thử biến đổi, chọn đặc trưng; 1–2: kiểm tra tác động lọc; 5: chuẩn bị biểu đồ/báo cáo | So sánh các phương án trên cùng CV, chốt model mà không dùng điểm Test |
 | 5 | Chạy trên tập kiểm thử và báo cáo | 5: đánh giá/tích hợp; 3–4: chốt và bàn giao model; 1–2: hoàn thiện tài liệu dữ liệu; cả nhóm: rà soát báo cáo | Test metrics, biểu đồ, file model, README, báo cáo cuối, ứng dụng dự đoán đơn giản, hướng dẫn sử dụng và video demo |
 
-Tuần 1 dùng script Day 1 để xem hai cặp X/y. Tuần 2 phân tích sâu trên Train và xây dựng bước tiền xử lý. Mỗi tuần nộp báo cáo tiến độ theo phân công.
+Notebook `01_data_preparation.ipynb` trình bày chung phần kiểm tra môi trường và đọc CSV của tuần 1 với phần tiền xử lý và phân tích Train của tuần 2. Mỗi tuần nộp báo cáo tiến độ theo phân công.
 
 ## 9. Hướng dẫn chạy trên Google Colab
 
 1. Truy cập [Google Colab](https://colab.research.google.com/), tạo notebook hoặc mở file `.ipynb` từ GitHub.
 2. Chọn **Runtime → Change runtime type → Hardware accelerator: None/CPU**.
-3. Đặt `prepare_day1.py` và `data/real_estate.csv` trong cùng cấu trúc thư mục dự án, hoặc clone repository vào Colab. Chạy cell gọi `prepare_splits()` từ thư mục dự án.
-4. Chạy ô kiểm tra môi trường và load dữ liệu bên dưới.
-5. Chạy notebook theo thứ tự 01–05; giữ nguyên cấu hình chia dữ liệu. Chỉ chạy đánh giá cuối khi đã chốt mô hình.
+3. Đưa dự án vào Colab và giữ cấu trúc `src/preprocessing.py`, `data/real_estate.csv` và `notebooks/`. Chuyển thư mục hiện tại đến thư mục gốc của dự án.
+4. Mở `01_data_preparation.ipynb` và chạy tất cả các ô để kiểm tra môi trường, đọc CSV, chia tập và xem kết quả.
+5. Khi các notebook huấn luyện, tối ưu và đánh giá đã có, chạy chúng theo thứ tự 03–05 và dùng cùng cấu hình chia dữ liệu. Chỉ chạy đánh giá cuối khi đã chốt mô hình.
 6. Lưu notebook kèm output, tải các file model/metrics cần nộp về máy hoặc Google Drive và commit lên GitHub nếu được phép chia sẻ.
 
 ### 9.1. Kiểm tra môi trường (tuần 1)
@@ -383,7 +381,7 @@ git clone <repository-url>
 cd house-price-prediction
 git switch -c feature/preprocessing
 # Chỉnh sửa các file thuộc nhiệm vụ
-git add notebooks/02_preprocessing.ipynb
+git add notebooks/01_data_preparation.ipynb src/preprocessing.py
 git commit -m "Add data preprocessing notebook"
 git push -u origin feature/preprocessing
 ```
@@ -392,7 +390,7 @@ Sau đó tạo Pull Request trên GitHub. Với Colab có thể lưu bản sao n
 
 ## 11. Checklist nộp bài
 
-- [ ] Môi trường Miniconda chạy thành công script Day 1.
+- [ ] Môi trường Miniconda chạy thành công notebook chuẩn bị dữ liệu.
 - [ ] Đọc, hiển thị và mô tả được dataset 414 mẫu.
 - [ ] Kiểm tra dữ liệu, giải thích mẫu bất thường và lý do giữ/lọc.
 - [ ] Tạo và hiển thị `X_train`, `y_train`, `X_test`, `y_test` đúng kích thước; kiểm tra không trùng nhóm tọa độ.
