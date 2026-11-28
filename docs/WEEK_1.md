@@ -6,7 +6,7 @@ Cập nhật ngày 28/11/2026. Nhóm đã đọc và kiểm tra dữ liệu giao
 
 - Giữ một file CSV nguồn gồm **414 giao dịch và 8 cột**. Sáu cột X1–X6 là đặc trưng đầu vào, cột Y là đơn giá giao dịch (10.000 TWD/ping) và cột `No` dùng để tra cứu. [Dữ liệu gốc](../data/real_estate.csv)
 - Chuyển các cột cần dùng sang số, kiểm tra dữ liệu thiếu, vô hạn, ngoài phạm vi và bản sao trùng cả sáu đặc trưng lẫn giá. Kết quả có **0 dòng không hợp lệ, 0 bản sao bị loại, giữ đủ 414 giao dịch**. Giữ các giao dịch cùng đặc trưng nhưng khác giá. [Mã tiền xử lý](../src/preprocessing.py)
-- Gộp phần kiểm tra phiên bản Python và thư viện, đọc CSV, hiển thị toàn bộ Train/Test và phân tích bước đầu trên Train. Notebook có biểu đồ phân bố đơn giá, khoảng cách đến MRT và bảng tương quan Pearson, Spearman. [Notebook chuẩn bị dữ liệu](../notebooks/01_data_preparation.ipynb)
+- Gộp hai notebook dự kiến thành `01_data_preparation.ipynb`. Mục 1–2 trình bày môi trường và dữ liệu gốc của tuần 1. Mục 3–4 trình bày lọc dữ liệu, chia Train/Test và khám phá tập Train của tuần 2. [Notebook chuẩn bị dữ liệu](../notebooks/01_data_preparation.ipynb)
 - Chạy kiểm tra các ô trên Windows bằng IPython. Bốn biến `X_train`, `y_train`, `X_test` và `y_test` khớp với kết quả trước khi chuyển hàm sang `src/preprocessing.py`.
 
 ## Kết quả chia dữ liệu
@@ -32,5 +32,5 @@ Mở notebook trong VS Code, chọn kernel `realestate` và bấm **Run All**. N
 
 ## Việc tiếp theo
 
-- Xác nhận notebook chạy trong môi trường Miniconda và lưu output để trình bày.
-- Tiếp tục phân tích tập Train ở tuần 2 và chuẩn bị kiểm định chéo theo nhóm tọa độ. Dùng tập Test để đánh giá cuối sau khi đã chốt mô hình.
+- Xác nhận notebook chạy trong môi trường Miniconda. Notebook đã có kết quả lưu từ Colab.
+- Chuẩn bị kiểm định chéo theo nhóm tọa độ và bắt đầu hồi quy tuyến tính ở tuần 3. Dùng tập Test để đánh giá cuối sau khi đã chốt mô hình.

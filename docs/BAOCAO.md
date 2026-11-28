@@ -8,9 +8,9 @@ Dự án xây dựng mô hình học có giám sát (*Supervised Learning*) đ�
 
 Thuật toán chính là **Linear Regression (hồi quy tuyến tính)**, theo lộ trình 5 tuần của giảng viên. Nhóm tập trung vào phân tích dữ liệu, tiền xử lý, huấn luyện, đánh giá và khả năng tái lập thí nghiệm. Không yêu cầu frontend, backend, cơ sở dữ liệu hay triển khai website.
 
-**Tuần 1.** Đã kiểm tra dữ liệu, tạo notebook chuẩn bị dữ liệu và chia Train/Test bằng hàm trong `src/preprocessing.py`. Xem [báo cáo tiến độ tuần 1](WEEK_1.md). Đề Word ghi “giá thuê nhà”, còn CSV cung cấp đơn giá giao dịch. Nhóm dùng tên và đơn vị theo nhãn CSV và cần xác nhận phạm vi với giảng viên trước khi trình bày sản phẩm dự đoán giá thuê.
+**Tiến độ tuần 1–2.** Đã gộp hai notebook dự kiến thành [01_data_preparation.ipynb](../notebooks/01_data_preparation.ipynb) và lưu kết quả chạy trên Colab. Phần đọc và hiển thị dữ liệu của tuần 1 đã hoàn thành, còn bước chạy lại trong Miniconda cần xác nhận. Phần tiền xử lý của tuần 2 đã hoàn thành bằng hàm dùng chung trong `src/preprocessing.py`. Xem [báo cáo tiến độ tuần 1](WEEK_1.md).
 
-**Trạng thái kế hoạch:** Đây là README kế hoạch thực hiện. Số liệu phân tích và thí nghiệm sơ bộ được trích từ báo cáo ngày 26/11/2026; kết quả kiểm thử cuối cùng và các file triển khai chưa được xác nhận hoàn thành.
+Đề Word ghi “giá thuê nhà”, còn CSV cung cấp đơn giá giao dịch. Nhóm dùng tên và đơn vị theo nhãn CSV và cần xác nhận phạm vi với giảng viên trước khi trình bày sản phẩm dự đoán giá thuê. Các số liệu thí nghiệm ngày 26/11/2026 là kết quả sơ bộ. Kết quả kiểm thử cuối cùng và các file triển khai chưa được xác nhận hoàn thành.
 
 ## 2. Công nghệ và môi trường
 
@@ -308,7 +308,7 @@ Mỗi thành viên đều có nhiệm vụ lập trình và giải thích kết 
 
 ## 8. Lộ trình thực hiện 5 tuần
 
-Lộ trình bám các yêu cầu giảng viên đã trao đổi; phần chi tiết phân công và tiêu chí bàn giao là đề xuất của nhóm, không phải nguyên văn đề bài.
+Lộ trình bám các yêu cầu trong đề Word. Nhóm đề xuất phần phân công và tiêu chí bàn giao chi tiết. [Đề đồ án](NMCNTT-HousePrediction.docx)
 
 | Tuần | Yêu cầu chính | Phân công | Tiêu chí hoàn thành |
 | --- | --- | --- | --- |
@@ -318,7 +318,7 @@ Lộ trình bám các yêu cầu giảng viên đã trao đổi; phần chi ti�
 | 4 | Tiếp tục hồi quy tuyến tính | 3–4: thử biến đổi, chọn đặc trưng; 1–2: kiểm tra tác động lọc; 5: chuẩn bị biểu đồ/báo cáo | So sánh các phương án trên cùng CV, chốt model mà không dùng điểm Test |
 | 5 | Chạy trên tập kiểm thử và báo cáo | 5: đánh giá/tích hợp; 3–4: chốt và bàn giao model; 1–2: hoàn thiện tài liệu dữ liệu; cả nhóm: rà soát báo cáo | Test metrics, biểu đồ, file model, README, báo cáo cuối, ứng dụng dự đoán đơn giản, hướng dẫn sử dụng và video demo |
 
-Notebook `01_data_preparation.ipynb` trình bày chung phần kiểm tra môi trường và đọc CSV của tuần 1 với phần tiền xử lý và phân tích Train của tuần 2. Mỗi tuần nộp báo cáo tiến độ theo phân công.
+Notebook chung có mục 1–2 cho tuần 1 và mục 3–4 cho tuần 2. Phần tuần 2 đã kiểm tra chất lượng dữ liệu, ghi quy tắc giữ và lọc mẫu, tách sáu đặc trưng với nhãn đơn giá, rồi chia theo tọa độ. Kết quả giữ đủ 414 giao dịch với **344 Train, 70 Test và 0 tọa độ chung**. Notebook hiển thị hai cặp X/y và phân tích phân bố cùng tương quan trên Train. Mỗi tuần vẫn nộp báo cáo tiến độ theo phân công.
 
 ## 9. Hướng dẫn chạy trên Google Colab
 
@@ -391,9 +391,9 @@ Sau đó tạo Pull Request trên GitHub. Với Colab có thể lưu bản sao n
 ## 11. Checklist nộp bài
 
 - [ ] Môi trường Miniconda chạy thành công notebook chuẩn bị dữ liệu.
-- [ ] Đọc, hiển thị và mô tả được dataset 414 mẫu.
-- [ ] Kiểm tra dữ liệu, giải thích mẫu bất thường và lý do giữ/lọc.
-- [ ] Tạo và hiển thị `X_train`, `y_train`, `X_test`, `y_test` đúng kích thước; kiểm tra không trùng nhóm tọa độ.
+- [x] Đọc, hiển thị và mô tả được dataset 414 mẫu.
+- [x] Kiểm tra dữ liệu, giải thích mẫu bất thường và lý do giữ/lọc.
+- [x] Tạo và hiển thị `X_train`, `y_train`, `X_test`, `y_test` đúng kích thước và xác nhận hai tập có 0 tọa độ chung.
 - [ ] Huấn luyện hồi quy tuyến tính; so sánh baseline và các phương án trên GroupKFold.
 - [ ] Lưu/nạp lại model `.joblib` và kiểm tra dự đoán nhất quán.
 - [ ] Đánh giá trên Test đã giữ riêng; lưu metrics, dự đoán, biểu đồ và phân tích sai số.
