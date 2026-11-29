@@ -249,7 +249,11 @@ Bảng dưới trích từ báo cáo phân tích ngày 26/11/2026. Đây là d�
 
 Lọc giá chỉ giảm MAE 0,13 trong lần thử Random Forest, trong khi lọc khoảng cách làm MAE nhóm xa MRT tăng từ 3,69 lên 6,50. Vì vậy, đề xuất giữ mẫu hợp lệ làm mặc định; không coi thí nghiệm nhỏ này là bằng chứng tổng quát rằng một mô hình luôn tốt hơn mô hình khác.
 
-### Kết quả Test chính thức — chưa có
+### Kết quả Test của bản v1
+
+Hồi quy tuyến tính v1 đạt MAE **6,05**, RMSE **8,37** (10.000 TWD/ping) và R² **0,666** trên 70 giao dịch Test. Xem [báo cáo tiến độ tuần 3](week3_v1.md) và [notebook hồi quy tuyến tính](../notebooks/02_linear_regression.ipynb). Nhóm sẽ chọn cấu hình cuối bằng validation trên Train.
+
+### Kết quả Test của mô hình cuối — chờ chốt cấu hình
 
 | Mô hình đã chốt | MAE | RMSE | R² | MAPE | Within ±10% |
 | --- | --- | --- | --- | --- | --- |
@@ -265,9 +269,9 @@ house-price-prediction/
 │   └── real_estate.csv
 ├── notebooks/
 │   ├── 01_data_preparation.ipynb
-│   ├── 03_linear_regression.ipynb
-│   ├── 04_optimization.ipynb
-│   └── 05_evaluation.ipynb
+│   ├── 02_linear_regression.ipynb
+│   ├── 03_optimization.ipynb
+│   └── 04_evaluation.ipynb
 ├── src/                                # Hàm dùng chung, nếu cần tách khỏi notebook
 │   ├── preprocessing.py
 │   ├── train.py
@@ -298,9 +302,9 @@ house-price-prediction/
 | --- | --- | --- | --- |
 | 1 | Data Engineer | Chuẩn bị môi trường, giữ CSV gốc, kiểm tra schema, giá trị thiếu, trùng lặp, gắn cờ mẫu bất thường | Phần môi trường và dữ liệu gốc trong `01_data_preparation.ipynb`, nhật ký kiểm tra |
 | 2 | Data Analysis & Preprocessing | EDA, phân tích tương quan và độ phủ, thống nhất chia theo tọa độ, xây hàm tiền xử lý và hiển thị 4 tập | Phần tiền xử lý và phân tích Train trong `01_data_preparation.ipynb`, `preprocessing.py` |
-| 3 | Linear Regression | Nghiên cứu công thức, cài đặt thuật toán chính, train baseline và mô hình tuyến tính, lưu model | `03_linear_regression.ipynb`, `train.py`, model |
-| 4 | Model Validation & Optimization | Thiết kế GroupKFold, so sánh biến đổi/đặc trưng, phân tích overfitting, chọn phương án trên Train, hỗ trợ người 3 | `04_optimization.ipynb`, bảng kết quả validation |
-| 5 | Evaluation & Integration | Viết hàm metrics, kiểm thử Test sau khi chốt, vẽ biểu đồ sai số, kiểm tra tái lập, tổng hợp báo cáo | `05_evaluation.ipynb`, `evaluate.py`, `results/`, báo cáo |
+| 3 | Linear Regression | Nghiên cứu công thức, cài đặt thuật toán chính, train baseline và mô hình tuyến tính, lưu model | `02_linear_regression.ipynb`, `train.py`, model |
+| 4 | Model Validation & Optimization | Thiết kế GroupKFold, so sánh biến đổi/đặc trưng, phân tích overfitting, chọn phương án trên Train, hỗ trợ người 3 | `03_optimization.ipynb`, bảng kết quả validation |
+| 5 | Evaluation & Integration | Viết hàm metrics, kiểm thử Test sau khi chốt, vẽ biểu đồ sai số, kiểm tra tái lập, tổng hợp báo cáo | `04_evaluation.ipynb`, `evaluate.py`, `results/`, báo cáo |
 
 Mỗi thành viên đều có nhiệm vụ lập trình và giải thích kết quả. Người 3 và 4 có thể nghiên cứu thuật toán trước khi dữ liệu được bàn giao; người 5 chuẩn bị hàm đánh giá và kiểm thử từ tuần 1, không cần đợi đến tuần 5. Cả nhóm tham gia viết phần báo cáo thuộc công việc của mình.
 
