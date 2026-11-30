@@ -8,7 +8,7 @@ Cập nhật ngày 28/11/2026. Nhóm đã đọc và kiểm tra dữ liệu giao
 - Chuyển các cột cần dùng sang số, kiểm tra dữ liệu thiếu, vô hạn, ngoài phạm vi và bản sao trùng cả sáu đặc trưng lẫn giá. Kết quả có **0 dòng không hợp lệ, 0 bản sao bị loại, giữ đủ 414 giao dịch**. Giữ các giao dịch cùng đặc trưng nhưng khác giá. [Mã tiền xử lý](../src/preprocessing.py)
 - Gộp hai notebook dự kiến thành `01_data_preparation.ipynb`. Mục 1–2 trình bày môi trường và dữ liệu gốc của tuần 1. Mục 3–4 trình bày lọc dữ liệu, chia Train/Test và khám phá tập Train của tuần 2. [Notebook chuẩn bị dữ liệu](../notebooks/01_data_preparation.ipynb)
 - Chạy kiểm tra các ô trên Windows bằng IPython. Bốn biến `X_train`, `y_train`, `X_test` và `y_test` khớp với kết quả trước khi chuyển hàm sang `src/preprocessing.py`.
-- Chạy code thành công và chia ra tập 2 tập là train.txt và test.txt
+- Chạy code thành công, chia dữ liệu thành hai tập Train và Test, rồi xuất đặc trưng và nhãn giá của mỗi tập thành bốn file: `X_train.txt`, `y_train.txt`, `X_test.txt` và `y_test.txt`.
 
 ## Kết quả chia dữ liệu
 
@@ -29,7 +29,7 @@ conda activate realestate
 python -m pip install pandas==2.2.3 scikit-learn==1.8.0 matplotlib ipykernel
 ```
 
-Mở notebook trong VS Code, chọn kernel `realestate` và bấm **Run All**. Nếu dùng terminal để demo, chạy `python -X utf8 -m src.preprocessing` từ thư mục gốc để xem tóm tắt và xuất toàn bộ hai bảng ra `data/train.txt` và `data/test.txt`. [Notebook chuẩn bị dữ liệu](../notebooks/01_data_preparation.ipynb)
+Mở notebook trong VS Code, chọn kernel `realestate` và bấm **Run All**. Nếu dùng terminal để demo, chạy `python -X utf8 -m src.preprocessing` từ thư mục gốc để xem tóm tắt và xuất bốn file vào thư mục `data/`: `X_train.txt`, `y_train.txt`, `X_test.txt` và `y_test.txt`. [Notebook chuẩn bị dữ liệu](../notebooks/01_data_preparation.ipynb)
 
 ## Việc tiếp theo
 
