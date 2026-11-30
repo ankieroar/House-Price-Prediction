@@ -3,7 +3,7 @@
 Cập nhật ngày 28/11/2026. Nhóm đã đọc và kiểm tra dữ liệu giao dịch, tạo hai tập Train/Test theo tọa độ và gộp phần kiểm tra môi trường với phần tiền xử lý vào một notebook.
 
 ## Công việc đã hoàn thành
-- Setup miniconda và tạo ra môi trường ảo tên là "ai_py312" làm việc riêng với python 3.12, cài đặt đầy đủ các thư viện phù hợp (numpy, pandas, scikit-learn) để đọc dữ liệu và tiền xử lý dữ liệu và chạy thành công chương trình trên VS code
+- Setup miniconda và tạo ra môi trường ảo tên là "realestate" làm việc riêng với python 3.12, cài đặt đầy đủ các thư viện phù hợp (numpy, pandas, scikit-learn) để đọc dữ liệu và tiền xử lý dữ liệu và chạy thành công chương trình trên VS code
 - Giữ một file CSV nguồn gồm **414 giao dịch và 8 cột**. Sáu cột X1–X6 là đặc trưng đầu vào, cột Y là đơn giá giao dịch (10.000 TWD/ping) và cột `No` dùng để tra cứu. [Dữ liệu gốc](../data/real_estate.csv)
 - Chuyển các cột cần dùng sang số, kiểm tra dữ liệu thiếu, vô hạn, ngoài phạm vi và bản sao trùng cả sáu đặc trưng lẫn giá. Kết quả có **0 dòng không hợp lệ, 0 bản sao bị loại, giữ đủ 414 giao dịch**. Giữ các giao dịch cùng đặc trưng nhưng khác giá. [Mã tiền xử lý](../src/preprocessing.py)
 - Gộp hai notebook dự kiến thành `01_data_preparation.ipynb`. Mục 1–2 trình bày môi trường và dữ liệu gốc của tuần 1. Mục 3–4 trình bày lọc dữ liệu, chia Train/Test và khám phá tập Train của tuần 2. [Notebook chuẩn bị dữ liệu](../notebooks/01_data_preparation.ipynb)
