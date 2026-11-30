@@ -119,21 +119,18 @@ if __name__ == "__main__":
     ]
 
     for name, features, labels in datasets:
-        # Ghép 6 cột thông số và cột giá thật của cùng giao dịch.
-        full_table = pd.concat([features, labels], axis=1)
+        # Ghép đặc trưng và giá thật của 5 giao dịch để xem trước.
+        preview = pd.concat([features.head(), labels.head()], axis=1)
         locations = features[[LAT, LON]].drop_duplicates()
 
-        # Terminal chỉ in thông tin tóm tắt và 5 dòng đầu.
         print(f"\nTập {name}")
         print(f"Kích thước X: {features.shape}")
         print(f"Kích thước y: {labels.shape}")
         print(f"Số tọa độ khác nhau: {len(locations)}")
-        print(full_table.head().to_string(index=False))
+        print(preview.to_string(index=False))
 
-        # Ghi toàn bộ bảng vào train.txt hoặc test.txt.
-        output_path = DATA_DIR / f"{name}.txt"
-        output_path.write_text(
-            full_table.to_string(index=False) + "\n",
-            encoding="utf-8",
-        )
-        print(f"Đã lưu {len(full_table)} dòng vào {output_path}")
+        # Xuất đặc trưng và nhãn riêng, giữ cùng thứ tự dòng.
+        for prefix, table in [("X", features), ("y", labels.to_frame())]:
+            output_path = DATA_DIR / f"{prefix}_{name}.txt"
+            output_path.write_text(table.to_string(index=False) + "\n", encoding="utf-8")
+            print(f"Đã lưu {len(table)} dòng vào {output_path}")

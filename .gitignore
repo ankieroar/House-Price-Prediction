@@ -1,0 +1,5 @@
+__pycache__/
+/data/X_train.txt
+/data/y_train.txt
+/data/X_test.txt
+/data/y_test.txt
