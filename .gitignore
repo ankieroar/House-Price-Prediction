@@ -3,3 +3,7 @@ __pycache__/
 /data/y_train.txt
 /data/X_test.txt
 /data/y_test.txt
+.venv
+demo.mp4
+/B7_Tuan01/
+/B7_Tuan01.zip
