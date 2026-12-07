@@ -17,50 +17,52 @@ LON = "X6 longitude"
 TARGET = "Y house price of unit area"
 
 FEATURES = [DATE, AGE, MRT, STORES, LAT, LON]
+SOURCE_FILES = {
+    "raw": "real_estate.csv",
+    "normalized": "real_estate_normalized.csv",
+}
 
 
-def prepare_splits():
+def prepare_splits(source="raw"):
     """Đọc CSV, lọc dữ liệu và trả về X_train, y_train, X_test, y_test."""
 
     # 1. Đọc file và chuyển các cột cần dùng sang kiểu số.
-    raw = pd.read_csv(DATA_DIR / "real_estate.csv")
-    columns = ["No", *FEATURES, TARGET]
+    if source not in SOURCE_FILES:
+        raise ValueError("source phải là 'raw' hoặc 'normalized'.")
 
-    # Giá trị không chuyển được sang số sẽ thành NaN.
-    numeric = raw[columns].apply(pd.to_numeric, errors="coerce")
+    input_path = DATA_DIR / SOURCE_FILES[source]
+    if source == "normalized" and not input_path.is_file():
+        raise FileNotFoundError(
+            f"Không tìm thấy {input_path}. Chạy python src/normalize_data.py trước."
+        )
+    input_data = pd.read_csv(input_path)
+    data_columns = [*FEATURES, TARGET]
+    numeric = input_data[["No", *data_columns]].apply(pd.to_numeric, errors="coerce")
 
-    # 2. Kiểm tra từng nhóm điều kiện.
-    # Mỗi biến bên dưới là một dãy True/False, mỗi giá trị ứng với một dòng.
+    # 2. Kiểm tra theo thang đo của CSV đầu vào.
     has_finite_values = np.isfinite(numeric).all(axis=1)
-    has_valid_date = numeric[DATE].gt(0)
-    has_valid_price = numeric[TARGET].gt(0)
-
-    has_valid_age = numeric[AGE].ge(0)
-    has_valid_distance = numeric[MRT].ge(0)
-
-    # Số cửa hàng phải từ 0 trở lên và chia cho 1 dư 0.
-    store_counts = numeric[STORES]
-    has_valid_store_count = store_counts.ge(0) & store_counts.mod(1).eq(0)
-
-    has_valid_latitude = numeric[LAT].between(-90, 90)
-    has_valid_longitude = numeric[LON].between(-180, 180)
-
-    # Dấu & kết hợp các điều kiện theo từng dòng.
-    valid_rows = (
-        has_finite_values
-        & has_valid_date
-        & has_valid_price
-        & has_valid_age
-        & has_valid_distance
-        & has_valid_store_count
-        & has_valid_latitude
-        & has_valid_longitude
-    )
+    if source == "normalized":
+        values = numeric[data_columns]
+        valid_rows = has_finite_values & (values.ge(0) & values.le(1)).all(axis=1)
+    else:
+        # Số cửa hàng gốc phải là số nguyên không âm.
+        store_counts = numeric[STORES]
+        valid_rows = (
+            has_finite_values
+            & numeric[DATE].gt(0)
+            & numeric[TARGET].gt(0)
+            & numeric[AGE].ge(0)
+            & numeric[MRT].ge(0)
+            & store_counts.ge(0)
+            & store_counts.mod(1).eq(0)
+            & numeric[LAT].between(-90, 90)
+            & numeric[LON].between(-180, 180)
+        )
 
     # 3. Giữ các dòng hợp lệ và bỏ bản sao giống cả thông số lẫn giá.
     # Hai dòng cùng thông số nhưng khác giá vẫn được giữ.
     valid_data = numeric.loc[valid_rows]
-    clean_data = valid_data.drop_duplicates(subset=[*FEATURES, TARGET])
+    clean_data = valid_data.drop_duplicates(subset=data_columns)
 
     if clean_data["No"].duplicated().any():
         raise ValueError("Có các dòng trùng số thứ tự No sau khi lọc.")
@@ -98,10 +100,11 @@ def prepare_splits():
     assert train_groups.isdisjoint(test_groups)
     assert len(X_train) + len(X_test) == len(clean_data)
 
-    invalid_count = len(raw) - len(valid_data)
+    invalid_count = len(input_data) - len(valid_data)
     duplicate_count = len(valid_data) - len(clean_data)
 
-    print(f"Số dòng ban đầu: {len(raw)}")
+    print(f"Nguồn dữ liệu: {input_path.name}")
+    print(f"Số dòng ban đầu: {len(input_data)}")
     print(f"Số dòng không hợp lệ: {invalid_count}")
     print(f"Số dòng trùng bị bỏ: {duplicate_count}")
     print(f"Số dòng giữ lại: {len(clean_data)}")
@@ -109,16 +112,31 @@ def prepare_splits():
     return X_train, y_train, X_test, y_test
 
 
-# Phần này chạy khi bạn chạy trực tiếp file Python.
-if __name__ == "__main__":
-    X_train, y_train, X_test, y_test = prepare_splits()
-
-    datasets = [
+def export_splits(X_train, y_train, X_test, y_test):
+    """Ghi đè bốn file TXT, giữ cùng thứ tự dòng cho X và y."""
+    datasets = (
         ("train", X_train, y_train),
         ("test", X_test, y_test),
-    ]
-
+    )
     for name, features, labels in datasets:
+        for prefix, table in (("X", features), ("y", labels.to_frame())):
+            output_path = DATA_DIR / f"{prefix}_{name}.txt"
+            output_path.write_text(table.to_string(index=False) + "\n", encoding="utf-8")
+            print(f"Đã lưu {len(table)} dòng vào {output_path}")
+
+
+if __name__ == "__main__":
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description="Chia Train/Test và ghi đè bốn file TXT.")
+    parser.add_argument("--source", choices=SOURCE_FILES, default="normalized")
+    args = parser.parse_args()
+
+    X_train, y_train, X_test, y_test = prepare_splits(source=args.source)
+    for name, features, labels in (
+        ("train", X_train, y_train),
+        ("test", X_test, y_test),
+    ):
         # Ghép đặc trưng và giá thật của 5 giao dịch để xem trước.
         preview = pd.concat([features.head(), labels.head()], axis=1)
         locations = features[[LAT, LON]].drop_duplicates()
@@ -129,8 +147,4 @@ if __name__ == "__main__":
         print(f"Số tọa độ khác nhau: {len(locations)}")
         print(preview.to_string(index=False))
 
-        # Xuất đặc trưng và nhãn riêng, giữ cùng thứ tự dòng.
-        for prefix, table in [("X", features), ("y", labels.to_frame())]:
-            output_path = DATA_DIR / f"{prefix}_{name}.txt"
-            output_path.write_text(table.to_string(index=False) + "\n", encoding="utf-8")
-            print(f"Đã lưu {len(table)} dòng vào {output_path}")
+    export_splits(X_train, y_train, X_test, y_test)
