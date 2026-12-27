@@ -1,0 +1,308 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f5f6f8;
+  color: #1f2937;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 0 16px 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.subtitle,
+.hint {
+  margin: 0 0 14px;
+  color: #4b5563;
+  font-size: 13px;
+}
+
+code {
+  background: #eef1f5;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 12.5px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d8dde4;
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px 18px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-label {
+  font-weight: 500;
+  color: #374151;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  background: #eef1f5;
+  color: #374151;
+  border: 1px solid #d8dde4;
+}
+
+.badge-ok {
+  background: #ecfdf3;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.badge-warn {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 4px;
+  border: 1px solid #cbd2dc;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px 16px;
+  margin-bottom: 12px;
+}
+
+.optional-row {
+  max-width: 340px;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field span {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.field input {
+  padding: 7px 10px;
+  border: 1px solid #cbd2dc;
+  border-radius: 4px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #1f2937;
+}
+
+.field input:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+.range-hint {
+  font-size: 12px;
+  color: #6b7280;
+  min-height: 16px;
+}
+
+.feedback {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid #d8dde4;
+  background: #f9fafb;
+  font-size: 13px;
+}
+
+.feedback.error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.feedback.success {
+  background: #ecfdf3;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.hidden {
+  display: none;
+}
+
+.output-area {
+  margin-top: 14px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.result-box {
+  border: 1px solid #d8dde4;
+  border-radius: 5px;
+  padding: 14px;
+  background: #fafbfc;
+}
+
+.result-box.winner {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.price-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 6px 0 4px;
+  color: #111827;
+}
+
+.meta-text {
+  font-size: 12.5px;
+  color: #4b5563;
+  margin: 2px 0;
+}
+
+.compare-list {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #d8dde4;
+  font-size: 13px;
+}
+
+.compare-list div {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  border: 1px solid #d8dde4;
+  padding: 6px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  background: #f3f4f6;
+  font-weight: 600;
+}
+
+.row-highlight {
+  background: #ecfdf3;
+  font-weight: 600;
+}
+
+details {
+  margin-top: 12px;
+}
+
+summary {
+  cursor: pointer;
+  color: #2563eb;
+  font-size: 13px;
+}
+
+pre {
+  background: #f3f4f6;
+  border: 1px solid #d8dde4;
+  border-radius: 4px;
+  padding: 10px;
+  overflow-x: auto;
+  font-size: 12px;
+  margin: 8px 0 0;
+  max-height: 280px;
+}

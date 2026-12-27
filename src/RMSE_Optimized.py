@@ -1,11 +1,14 @@
 
 from pathlib import Path
+import joblib
 import numpy as np
 import pandas as pd
 
 
-# Đường dẫn đến thư mục data
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+# Đường dẫn đến thư mục data và models
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = PROJECT_ROOT / "data"
+MODELS_DIR = PROJECT_ROOT / "models"
 
 DATE = "X1 transaction date"
 AGE = "X2 house age"
@@ -141,8 +144,31 @@ if __name__ == "__main__":
 
     # 6. Tìm K có RMSE nhỏ nhất
     best = min(results, key=results.get)
+    best_k = int(best.split("=")[1])
 
     print(
         f"\nK cho RMSE nhỏ nhất: {best} "
         f"(RMSE = {results[best]:.4f})"
     )
+
+    # 7. Lưu model KNN tuần 4 (dữ liệu đã chuẩn hoá [0, 1]) ra file .joblib
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    model_path = MODELS_DIR / "knn_rmse_optimized.joblib"
+    joblib.dump(
+        {
+            "X_train_scaled": X_train.to_numpy(dtype=float),
+            "y_train_scaled": y_train.to_numpy(dtype=float),
+            "config": {
+                "model_type": "fixed",
+                "metric": "l2",
+                "weight": "uniform",
+                "agg": "mean",
+                "k": best_k,
+                "scaled_range": "[0, 1]",
+                "features": FEATURES,
+            },
+        },
+        model_path,
+    )
+    print(f"Đã lưu model vào: {model_path} ({model_path.stat().st_size / 1024:.1f} KB)")
+    

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự đoán đơn giá nhà — KNN</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Dự đoán đơn giá nhà bằng KNN</h1>
+        <p class="subtitle">Đơn vị giá: 10.000 TWD/ping · So sánh KNN Final (Tuần 5) và RMSE Optimized (Tuần 4)</p>
+      </div>
+      <button id="btn-refresh-status" class="btn btn-secondary" type="button">Làm mới trạng thái</button>
+    </header>
+
+    <section class="card status-bar" id="status-bar">
+      <div class="status-item">
+        <span class="status-label">Dữ liệu chuẩn hoá:</span>
+        <span id="status-norm" class="badge">Đang kiểm tra...</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Model KNN Final:</span>
+        <span id="status-knn-final" class="badge">Đang kiểm tra...</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label">Model RMSE Optimized:</span>
+        <span id="status-rmse-opt" class="badge">Đang kiểm tra...</span>
+      </div>
+    </section>
+
+    <!-- Phần 1: Chuẩn hoá & Huấn luyện -->
+    <section class="card">
+      <h2>1. Chuẩn hoá dữ liệu &amp; Huấn luyện mô hình</h2>
+      <p class="hint">Chạy trực tiếp các script trong thư mục <code>src/</code> và cập nhật tự động tệp <code>.joblib</code> trong <code>models/</code>.</p>
+
+      <div class="actions">
+        <button id="btn-normalize" class="btn btn-secondary" type="button">Chuẩn hoá dữ liệu</button>
+        <button id="btn-train-final" class="btn btn-primary" type="button">Chạy KNN Final</button>
+        <button id="btn-train-rmse" class="btn btn-secondary" type="button">Chạy RMSE Optimized</button>
+      </div>
+
+      <div id="pipeline-feedback" class="feedback hidden"></div>
+      <div id="pipeline-output" class="output-area"></div>
+    </section>
+
+    <!-- Phần 2: Nhập dữ liệu & Dự đoán -->
+    <section class="card">
+      <h2>2. Nhập thông số nhà &amp; Dự đoán bằng 2 mô hình</h2>
+      <p class="hint">Nhập 6 đặc trưng đầu vào theo đơn vị gốc. Ô <strong>Giá thực tế</strong> không bắt buộc — nếu nhập, hệ thống sẽ tính sai số và tỉ lệ đúng cho từng mô hình.</p>
+
+      <form id="predict-form">
+        <div class="form-grid">
+          <label class="field">
+            <span>X1 — Ngày giao dịch (năm thập phân)</span>
+            <input type="number" step="any" name="x1" id="input-x1" required placeholder="VD: 2013.25" />
+            <small class="range-hint" data-col="X1 transaction date"></small>
+          </label>
+
+          <label class="field">
+            <span>X2 — Tuổi nhà (năm)</span>
+            <input type="number" step="any" min="0" name="x2" id="input-x2" required placeholder="VD: 13.3" />
+            <small class="range-hint" data-col="X2 house age"></small>
+          </label>
+
+          <label class="field">
+            <span>X3 — Khoảng cách tới ga MRT (m)</span>
+            <input type="number" step="any" min="0" name="x3" id="input-x3" required placeholder="VD: 561.98" />
+            <small class="range-hint" data-col="X3 distance to the nearest MRT station"></small>
+          </label>
+
+          <label class="field">
+            <span>X4 — Số cửa hàng tiện lợi</span>
+            <input type="number" step="1" min="0" name="x4" id="input-x4" required placeholder="VD: 5" />
+            <small class="range-hint" data-col="X4 number of convenience stores"></small>
+          </label>
+
+          <label class="field">
+            <span>X5 — Vĩ độ (latitude)</span>
+            <input type="number" step="any" name="x5" id="input-x5" required placeholder="VD: 24.98746" />
+            <small class="range-hint" data-col="X5 latitude"></small>
+          </label>
+
+          <label class="field">
+            <span>X6 — Kinh độ (longitude)</span>
+            <input type="number" step="any" name="x6" id="input-x6" required placeholder="VD: 121.54391" />
+            <small class="range-hint" data-col="X6 longitude"></small>
+          </label>
+        </div>
+
+        <div class="optional-row">
+          <label class="field">
+            <span>Giá thực tế (tuỳ chọn — đơn vị 10.000 TWD/ping)</span>
+            <input type="number" step="any" min="0.01" name="actual_price" id="input-actual" placeholder="Bỏ trống nếu không có giá thật" />
+            <small class="range-hint" data-col="Y house price of unit area"></small>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="btn-predict" class="btn btn-primary" type="submit">Dự đoán bằng 2 mô hình</button>
+          <button id="btn-sample" class="btn btn-secondary" type="button">Điền mẫu ngẫu nhiên từ tập Test</button>
+          <button id="btn-clear" class="btn btn-secondary" type="button">Xoá trắng</button>
+        </div>
+      </form>
+
+      <div id="predict-feedback" class="feedback hidden"></div>
+      <div id="predict-output" class="output-area"></div>
+    </section>
+  </div>
+
+  <script src="/api.js"></script>
+  <script src="/render.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>

@@ -6,5 +6,5 @@ __pycache__/
 /data/y_test_guess.txt
 .venv
 demo.mp4
-/B7_Tuan01/
-/B7_Tuan01.zip
+/B7*/
+/B7*.zip
