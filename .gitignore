@@ -7,6 +7,7 @@ __pycache__/
 /data/y_test_predict.txt
 /data/y_test_predict_final.txt
 /models/
+/docs/
 .venv
 demo.mp4
 demo_week5.mp4
