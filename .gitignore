@@ -4,7 +4,11 @@ __pycache__/
 /data/X_test.txt
 /data/y_test.txt
 /data/y_test_guess.txt
+/data/y_test_predict.txt
+/data/y_test_predict_final.txt
+/models/
 .venv
 demo.mp4
+demo_week5.mp4
 /B7*/
 /B7*.zip
